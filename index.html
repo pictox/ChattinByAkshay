@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Chat - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="auth.js" defer></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <!-- Login View -->
+        <div id="login-view" class="auth-card glass">
+            <h1>Nexus Chat</h1>
+            <p class="subtitle">Connect with your team in real-time.</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Enter Chat</button>
+            </form>
+
+            <button id="show-register" class="btn btn-ghost">New here? Create Account</button>
+        </div>
+
+        <!-- Register View -->
+        <div id="register-view" class="auth-card glass hidden">
+            <h1>Join Nexus</h1>
+            <p class="subtitle">Create your digital identity.</p>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="register-email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="register-password" minlength="6" placeholder="Min. 6 characters"
+                        required>
+                </div>
+                <button type="submit" class="btn btn-primary">Get Started</button>
+            </form>
+
+            <button id="show-login" class="btn btn-ghost">Already have an account? Sign In</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Toggle Views
+        const loginView = document.getElementById('login-view');
+        const registerView = document.getElementById('register-view');
+        const showRegisterBtn = document.getElementById('show-register');
+        const showLoginBtn = document.getElementById('show-login');
+
+        showRegisterBtn.addEventListener('click', () => {
+            loginView.classList.add('hidden');
+            registerView.classList.remove('hidden');
+        });
+
+        showLoginBtn.addEventListener('click', () => {
+            registerView.classList.add('hidden');
+            loginView.classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>

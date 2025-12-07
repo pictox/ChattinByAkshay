@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexus Chat Room</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="chat-container" style="flex-direction: row;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                Chats
+            </div>
+            <div id="users-list" class="users-list">
+                <!-- Users will be injected here -->
+                <div style="padding: 1rem; color: var(--text-muted); text-align: center;">Loading users...</div>
+            </div>
+            <div style="padding: 1rem; border-top: 1px solid var(--glass-border);">
+                <button id="logout-btn" class="logout-btn" style="width: 100%;">Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <div style="flex: 1; display: flex; flex-direction: column; position: relative;">
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"></path>
+                </svg>
+            </button>
+
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="user-info">
+                    <div class="avatar" id="chat-avatar">#</div>
+                    <div>
+                        <h3 id="chat-title">General Chat</h3>
+                        <div id="chat-status" style="font-size: 0.75rem; color: var(--text-muted);">
+                            Public Room
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Messages Area -->
+            <div id="messages-area" class="messages-area">
+                <div style="text-align: center; color: var(--text-muted); padding-top: 2rem;">
+                    Select a user to start chatting or stay in General.
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <form id="chat-form" class="input-wrapper">
+                    <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Overlay for mobile sidebar -->
+        <div id="sidebar-overlay"
+            style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 15; opacity: 0; pointer-events: none; transition: opacity 0.3s;"
+            class="hidden"></div>
+    </div>
+</body>
+
+</html>
